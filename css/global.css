@@ -6,12 +6,12 @@
     --bg: #faf9f6;
     --text: #17171a;
     --muted: #6b6862;
-    --accent: #c2410c;
+    --accent: #ff8a3d;
     --line: #e4e2dc;
 
     --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --small: 0.8125rem;
-    --measure: 34rem;
+    --measure: 36rem;
     --gap: 2.75rem;
 
     --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -124,12 +124,12 @@ header p:first-of-type {
 
 /* ---- sections ---------------------------------------------------------- */
 
-main > * + * {
+main>*+* {
     margin-top: var(--gap);
 }
 
-section > ol,
-nav > ul {
+section>ol,
+nav>ul {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -137,11 +137,11 @@ nav > ul {
 
 /* currently */
 
-section > ol {
+section>ol {
     counter-reset: item;
 }
 
-section > ol > li {
+section>ol>li {
     display: grid;
     grid-template-columns: 2.5rem 1fr;
     padding: 0.9rem 0;
@@ -149,11 +149,11 @@ section > ol > li {
     counter-increment: item;
 }
 
-section > ol > li:last-child {
+section>ol>li:last-child {
     border-bottom: 1px solid var(--line);
 }
 
-section > ol > li::before {
+section>ol>li::before {
     content: counter(item, decimal-leading-zero);
     color: var(--accent);
     font-size: var(--small);
@@ -161,14 +161,14 @@ section > ol > li::before {
     line-height: 1.9;
 }
 
-section > ol > li p {
+section>ol>li p {
     grid-column: 2;
     color: var(--muted);
 }
 
 /* link lists */
 
-nav > ul > li {
+nav>ul>li {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -177,7 +177,7 @@ nav > ul > li {
     border-top: 1px solid var(--line);
 }
 
-nav > ul > li:last-child {
+nav>ul>li:last-child {
     border-bottom: 1px solid var(--line);
 }
 
@@ -210,7 +210,7 @@ address {
 }
 
 /* grows left to right on hover instead of snapping in */
-:is(nav, address) a > span {
+:is(nav, address) a>span {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
     background-position: 0 100%;
@@ -218,8 +218,8 @@ address {
     transition: background-size 200ms var(--ease);
 }
 
-:is(nav, address) a:hover > span,
-:is(nav, address) a:focus-visible > span {
+:is(nav, address) a:hover>span,
+:is(nav, address) a:focus-visible>span {
     background-size: 100% 1px;
 }
 
@@ -241,6 +241,7 @@ footer {
 /* ---- motion preference ------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
